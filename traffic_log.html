@@ -1,0 +1,262 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Firewall Simulation Log</title>
+        <style>
+            body { font-family: sans-serif; margin: 2em; background-color: #f4f4f4; }
+            h1 { color: #333; }
+            table { width: 100%; border-collapse: collapse; margin-top: 1em; }
+            th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+            th { background-color: #555; color: white; }
+            .allow { background-color: #d4edda; color: #155724; }
+            .block { background-color: #f8d7da; color: #721c24; }
+            .alert { background-color: #fff3cd; color: #856404; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <h1>Firewall & Mini-IDS Traffic Log</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Packet #</th>
+                    <th>Source IP</th>
+                    <th>Destination Port</th>
+                    <th>Protocol</th>
+                    <th>Firewall Decision</th>
+                    <th>Alerts</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+                <tr class="block">
+                    <td>1</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>2</td>
+                    <td>192.168.1.20</td>
+                    <td>53</td>
+                    <td>UDP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>3</td>
+                    <td>10.0.0.5</td>
+                    <td>80</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>4</td>
+                    <td>192.168.1.20</td>
+                    <td>21</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>5</td>
+                    <td>192.168.1.10</td>
+                    <td>21</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="allow">
+                    <td>6</td>
+                    <td>192.168.1.10</td>
+                    <td>443</td>
+                    <td>TCP</td>
+                    <td>ALLOW</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>7</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="allow">
+                    <td>8</td>
+                    <td>192.168.1.20</td>
+                    <td>443</td>
+                    <td>TCP</td>
+                    <td>ALLOW</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>9</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>10</td>
+                    <td>192.168.1.30</td>
+                    <td>53</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>11</td>
+                    <td>192.168.1.20</td>
+                    <td>22</td>
+                    <td>UDP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>12</td>
+                    <td>192.168.1.10</td>
+                    <td>8080</td>
+                    <td>UDP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>13</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>14</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+                <tr class="block">
+                    <td>15</td>
+                    <td>192.168.1.30</td>
+                    <td>25</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>16</td>
+                    <td>192.168.1.20</td>
+                    <td>22</td>
+                    <td>UDP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>17</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>18</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>19</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+                <tr class="block">
+                    <td>20</td>
+                    <td>192.168.1.10</td>
+                    <td>22</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>21</td>
+                    <td>10.0.0.5</td>
+                    <td>80</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block">
+                    <td>22</td>
+                    <td>192.168.1.30</td>
+                    <td>25</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>23</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+                <tr class="block">
+                    <td>24</td>
+                    <td>192.168.1.10</td>
+                    <td>443</td>
+                    <td>ICMP</td>
+                    <td>BLOCK</td>
+                    <td></td>
+                </tr>
+        
+                <tr class="block alert">
+                    <td>25</td>
+                    <td>10.0.0.5</td>
+                    <td>22</td>
+                    <td>TCP</td>
+                    <td>BLOCK</td>
+                    <td>Brute-force attack from 10.0.0.5</td>
+                </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
